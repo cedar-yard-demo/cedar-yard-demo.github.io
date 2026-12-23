@@ -1,0 +1,76 @@
+{
+  "brand": "Cedar Yard Assistant",
+  "networks": [
+    {
+      "name": "cedar_yard",
+      "front_man": "cedar_yard_assistant",
+      "hocon": "./cedar_yard.network.json",
+      "description": "Ask Cedar Yard (synthetic demo venue) about its stage power, mixer, distances, permit limits and house rules.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "How many amps can I plan on each stage circuit?",
+        "What is the permit's sound limit and Friday cut-off?",
+        "How far is the stage from the property line?",
+        "Can I bring a generator?",
+        "Can you book Saturday for my band?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "cedar_yard",
+    "front_man": "cedar_yard_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "cedar_yard",
+        "front_man": "cedar_yard_assistant",
+        "aliases": [
+          "cedar_yard",
+          "cedar_yard_assistant"
+        ],
+        "url": "cedar_yard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_tech_pack"
+    ]
+  }
+}

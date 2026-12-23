@@ -1,0 +1,47 @@
+{
+  "venue": "Cedar Yard",
+  "synthetic": "Synthetic demo venue made for StageClear. Not a real venue; all numbers below are made up for the demo.",
+  "type": "Outdoor patio stage (open air, no roof), Austin, Texas",
+  "updated": "2026-12-21",
+  "power": {
+    "supply_volts": 120,
+    "max_load_percent": 80,
+    "max_load_note": "House rule: plan each circuit to at most 80% of its breaker, the NEC continuous-load margin (NEC 210.20(A)).",
+    "circuits": [
+      { "id": "A", "label": "Stage left quad box", "breaker_amps": 20, "for": "stage" },
+      { "id": "B", "label": "Stage right quad box", "breaker_amps": 20, "for": "stage" },
+      { "id": "C", "label": "Upstage backline drop", "breaker_amps": 15, "for": "stage" },
+      { "id": "L", "label": "Lighting truss", "breaker_amps": 15, "for": "lighting" },
+      { "id": "F", "label": "Front-of-house mix position", "breaker_amps": 15, "for": "foh" }
+    ]
+  },
+  "console": {
+    "model": "House 16-channel digital mixer (synthetic)",
+    "inputs": 16,
+    "phantom_inputs": 16,
+    "aux_sends": 6,
+    "location": "Front-of-house mix position"
+  },
+  "site": {
+    "stage_to_property_line_m": 30,
+    "foh_distance_from_stage_m": 15,
+    "residential_distance": "100_600",
+    "residential_note": "Nearest residential lot is about 400 ft (122 m) from the stage, inside the 100-600 ft band of § 9-2-14(C)(1).",
+    "district": "citywide",
+    "use": "music_venue"
+  },
+  "permit": {
+    "kind": "Outdoor Music Venue permit (synthetic)",
+    "limit_dba": 82,
+    "measured_at": "property line",
+    "ends": { "sun": "20:00", "mon": "20:00", "tue": "20:00", "wed": "20:00", "thu": "20:00", "fri": "22:00", "sat": "22:00" },
+    "note": "Synthetic permit, set stricter than the 85 dBA city cap on purpose, with the § 9-2-14(C)(1) hours for a venue 100-600 ft from homes."
+  },
+  "house_rules": [
+    "No generators on site.",
+    "Lighting runs only on circuit L; the mixer and FOH gear only on circuit F.",
+    "Any single circuit planned above 80% of its breaker needs the house engineer's written OK before load-in.",
+    "Load-in from 16:00; stage must be clear 60 minutes after the permit's sound cut-off."
+  ],
+  "engineer": { "role": "House engineer (synthetic)", "contact_via": "the venue page; never through an assistant" }
+}

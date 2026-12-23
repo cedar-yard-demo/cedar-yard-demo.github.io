@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedar Yard — tech pack (synthetic demo venue)</title>
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brandmark" href="./">Cedar Yard</a><span class="tag">Outdoor patio stage · Austin, Texas</span>
+  <span class="pill">Synthetic demo venue</span>
+</div></header>
+<main class="wrap">
+  <h1>Tech pack for visiting productions</h1>
+  <p class="lede">Everything a show needs to advance with us: power, the house mixer, distances, our sound permit and house rules. Promoters' assistants can read this tech pack too.</p>
+  <p id="synthetic" class="synthetic"></p>
+  <p id="load-error" class="synthetic" role="alert" hidden></p>
+  <div class="grid">
+    <section class="card">
+      <h2>Stage power</h2>
+      <p id="volts" class="muted"></p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Circuit</th><th>Where</th><th>For</th><th class="num">Breaker</th><th class="num">Plan up to</th></tr></thead>
+        <tbody id="circuits"></tbody>
+      </table></div>
+      <p id="maxload-note" class="small muted"></p>
+    </section>
+    <div class="two">
+      <section class="card"><h2>House mixer</h2><p id="console"></p></section>
+      <section class="card"><h2>Sound permit</h2><p id="permit"></p>
+        <div class="table-scroll"><table id="permit-hours" aria-label="Sound cut-off by weekday"></table></div>
+        <p id="permit-note" class="small muted"></p></section>
+    </div>
+    <section class="card">
+      <h2>Site plan</h2>
+      <svg id="siteplan" viewBox="0 0 300 110" role="img" aria-label="Distances from the stage to the front-of-house position and the property line"></svg>
+      <p id="site-note" class="small muted"></p>
+    </section>
+    <section class="card"><h2>House rules</h2><ul id="rules"></ul></section>
+    <section class="card engineer">
+      <h2>Engineer view: what agents can read here</h2>
+      <p class="small">Other agent sites (like StageClear) can run our assistant in their visitor's browser. Through our action bridge they get exactly one read, <code>get_tech_pack</code>, shared with every site because it holds only what this page already shows. They get no write: approving a load above the planning limit is the house engineer's job, in writing, never through an assistant. StageClear re-checks what it is told against <a href="data/tech-pack.json">data/tech-pack.json</a>, the same file shown here.</p>
+      <details><summary>Exact data an agent receives</summary><pre id="shared-json"></pre></details>
+    </section>
+  </div>
+  <section class="assistant" id="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Cedar Yard</h2>
+    <p>Ask about circuits, the mixer, distances, the permit or house rules. The assistant answers only from the tech pack.</p>
+    <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below, with your own key. Tip: a fast model such as Gemini <code>models/gemini-3.5-flash-lite</code> works well.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Cedar Yard is a synthetic venue made for the StageClear demo; every number here is made up. Permit hours follow Austin City Code § 9-2-14(C)(1) for a site 100-600 ft from homes.</p>
+  <p>Agent files: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="cedar_yard.network.json">cedar_yard.network.json</a> · Advance a show with <a href="https://namduong-dev1809.github.io/stageclear/">StageClear</a>.</p>
+</footer>
+</body>
+</html>

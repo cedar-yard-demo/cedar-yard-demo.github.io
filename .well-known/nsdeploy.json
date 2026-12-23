@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cedar_yard",
+      "front_man": "cedar_yard_assistant",
+      "aliases": [
+        "cedar_yard",
+        "cedar_yard_assistant"
+      ],
+      "url": "cedar_yard"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
